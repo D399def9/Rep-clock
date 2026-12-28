@@ -8,7 +8,10 @@
                 "-fcolor-diagnostics",
                 "-fansi-escape-codes",
                 "-g",
+                "-I/opt/homebrew/include",
                 "${file}",
+                "-L/opt/homebrew/lib",
+                "-lSDL3",
                 "-o",
                 "${fileDirname}/${fileBasenameNoExtension}"
             ],
