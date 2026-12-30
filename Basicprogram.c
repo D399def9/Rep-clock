@@ -3,15 +3,15 @@
 
 int main(void)
 {
-    // 1. start SDL
-    bool Work = SDL_Init(SDL_INIT_VIDEO);
+
+    bool Work = SDL_Init(SDL_INIT_VIDEO | SDL_INIT_CAMERA | SDL_INIT_AUDIO);
 
     if (Work == false) {
         printf("Error: %s\n", SDL_GetError());
         return 1;
     }
 
-    // 2. create the window
+
     SDL_Window *window;
     SDL_Renderer *renderer;
 
@@ -22,8 +22,9 @@ int main(void)
         SDL_Quit();
         return 1;
     }
+     int count = 0 ; 
+     SDL_CameraID *cameras = SDL_GetCameras(&count);
 
-    // 3. keep the window open
     bool running = true;
 
     while (running == true) {
@@ -41,7 +42,7 @@ int main(void)
         SDL_Delay(16);
     }
 
-    // 4. clean up
+
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
